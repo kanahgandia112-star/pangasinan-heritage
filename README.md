@@ -1,90 +1,85 @@
 # Pangasinan Heritage Digital Showcase
 
+**Student Name:** Kanah May S. Gandia
+
+**Selected Framework:** React with Next.js 14 (App Router)
+
+**Live Website:**
+
+https://kanahgandia112-star.github.io/pangasinan-heritage/
+---
+
+## About
+
 A fast, mobile-first, accessible homepage for the Pangasinan Provincial
-Tourism Office, built with **Next.js 14 (App Router)** + **TypeScript** +
-**Tailwind CSS**, structured as an Atomic Design component library.
+Tourism Office, showcasing heritage sites such as the Hundred Islands, Cape
+Bolinao Lighthouse, Balungao Hot Spring, Patar Beach, Enchanted Cave, and
+Balingasay River. The interface is structured as an Atomic Design component
+library.
 
 ## Stack
 
-- **Next.js 14 (App Router)**, exported as a fully static site (`output: "export"`)
-  — deployable to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages).
+- **Next.js 14 (App Router)**, exported as a fully static site (`output: "export"`),
+  deployable to any static host such as GitHub Pages.
 - **TypeScript** for typed props on every component.
-- **Tailwind CSS** for styling, with all design tokens (color, radius) centralized
+- **Tailwind CSS** for styling, with design tokens (color, radius) centralized
   in `tailwind.config.ts`.
 - **lucide-react** for a single consistent icon set.
-- **next/font** (Poppins + Inter) — self-hosted, zero layout shift, no external
-  font-CDN request (helps the "lightning fast on 3G/4G" requirement).
+- **next/font** (Poppins and Inter), self-hosted so there is no external font request.
 
-## Project structure
+## Project Structure
 
 ```
 pangasinan-heritage/
 ├─ app/
-│  ├─ layout.tsx        # root layout, fonts, metadata, skip-link
-│  ├─ page.tsx           # homepage — composes the organisms below
-│  └─ globals.css        # Tailwind layers + a11y defaults
+│  ├─ layout.tsx        # root layout, fonts, metadata, skip link
+│  ├─ page.tsx          # homepage, composes the organisms below
+│  └─ globals.css       # Tailwind layers and accessibility defaults
 ├─ components/
-│  ├─ atoms/              # Button, Typography, Icon, Image, ColorTokens
-│  ├─ molecules/           # NavigationItem, HeritageCard, SearchForm
-│  └─ organisms/            # HeaderNavigation, HeritageGrid
+│  ├─ atoms/            # Button, Typography, Icon, Image, ColorTokens
+│  ├─ molecules/        # NavigationItem, HeritageCard, SearchForm
+│  └─ organisms/        # HeaderNavigation, HeritageGrid
 ├─ lib/
-│  └─ data.ts              # site content, decoupled from markup
-├─ tailwind.config.ts       # design tokens (colors, type, radius)
-└─ next.config.mjs          # static export config
+│  └─ data.ts           # site content, separate from markup
+├─ tailwind.config.ts   # design tokens (colors, type, radius)
+└─ next.config.mjs      # static export configuration
 ```
 
-## How to run it
+## Getting Started
 
-You'll need [Node.js 18+](https://nodejs.org) installed.
+Requires [Node.js 18+](https://nodejs.org).
 
 ```bash
-cd pangasinan-heritage
 npm install
 npm run dev
 ```
 
-Then open **http://localhost:3000**.
+Open http://localhost:3000 in your browser.
 
-To produce the static deployable build:
+To produce the static build:
 
 ```bash
 npm run build
 ```
 
-This outputs a static site to `/out` — upload that folder as-is to any
-static host.
+The static site is written to the `out` folder. This project uses the
+`/pangasinan-heritaged` GitHub Pages base path in production so its CSS,
+JavaScript, and other assets load from the repository site URL.
 
-## What I'd extend first
+To publish the latest build to the configured `gh-pages` branch:
 
-1. **Real photography.** The image URLs in `lib/data.ts` are Unsplash
-   placeholders — swap them for the tourism office's own licensed photos
-   (drop them in `/public` and update the `image` field per site).
-2. **A dedicated Attractions/Travel Guide page** (`app/attractions/page.tsx`,
-   `app/travel-guide/page.tsx`) reusing `HeaderNavigation` and `HeritageGrid`
-   — the App Router makes this a small, mostly-copy-paste addition since the
-   organisms are already page-agnostic.
-3. **Wire up `SearchForm`.** It currently takes an `onSearch` callback but
-   nothing consumes it yet — the natural next step is a client-side filter
-   over `heritageSites` on the Attractions page.
-4. **CMS-backed content.** `lib/data.ts` is intentionally the *only* place
-   site content lives — swapping it for a fetch from a headless CMS
-   (Contentful, Sanity, or even a local JSON file edited via a form) is a
-   contained change that shouldn't touch any component.
-5. **Automated accessibility checks.** Add `@axe-core/react` in dev, or run
-   `npx playwright test --grep accessibility` in CI, to keep the WCAG 2.1 AA
-   target enforced as the site grows past this first page.
+```bash
+npm run deploy
+```
 
-## Notes for your assignment deliverables
+This runs the production build and publishes the contents of `out/`. In the
+repository's GitHub Pages settings, select the `gh-pages` branch and `/ (root)`
+as the deployment source. The README documents these steps; it does not change
+the website itself.
 
-This project is the **source code** deliverable. You'll still need to write
-up, separately:
+## Planned Improvements
 
-- **Deliverable 1.1 (Framework Selection Report):** this repo already
-  reflects the decision "React → Next.js 14 App Router" — use the code here
-  (file-based routing, `next/image`, `next/font`, static export) as the
-  concrete evidence for your comparison against Vue/Nuxt.
-- **Deliverable 1.2 (Atomic Design System Manual):** each component file
-  above has a doc-comment at the top explaining its usage context,
-  composition, and responsive logic — that's the raw material for your
-  per-component write-up (screenshot + usage + responsive logic + code
-  reference) for every Atom/Molecule/Organism.
+1. Replace the placeholder Unsplash images in `lib/data.ts` with licensed local photos.
+2. Connect `SearchForm` to the heritage grid so it filters sites by name or town.
+3. Add dedicated Attractions and Travel Guide pages that reuse `HeaderNavigation` and `HeritageGrid`.
+4. Add automated accessibility checks to keep the WCAG 2.1 AA target as the site grows.
